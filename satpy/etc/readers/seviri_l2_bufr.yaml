@@ -1171,7 +1171,7 @@ datasets:
     coordinates:
        - longitude
        - latitude
-    units: degrees_north
+    units: degrees
     file_type: seviri_l2_bufr_gii
     fill_value: 0
 
@@ -1299,7 +1299,7 @@ datasets:
     standard_name: wind_to_direction
     file_type: seviri_l2_bufr_amv
     key: '#1#windDirection'
-    units: degrees_north
+    units: degrees
     fill_value: -1.e+100
     coordinates:
        - longitude
@@ -1332,7 +1332,7 @@ datasets:
   speed_v_component:
     name: speed_v_component
     long_name: Speed V component of AMV
-    standard_name: wind_speed_vertival_component
+    standard_name: wind_speed_vertical_component
     file_type: seviri_l2_bufr_amv
     key: '#1#v'
     units: m/s

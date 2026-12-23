@@ -96,6 +96,16 @@ class TestVGACREader:
         assert scn_.end_time == dt.datetime(year=2023, month=3, day=28,
                                             hour=10, minute=11, second=12)
 
+    @pytest.mark.parametrize("band", ["M12", "M13", "M14", "M15", "M16"])
+    def test_brightness_temperature_units(self, nc_filename, band):
+        """Test that all thermal bands are labelled as brightness temperatures in K."""
+        from satpy.scene import Scene
+
+        scn_ = Scene(reader="viirs_vgac_l1c_nc", filenames=[nc_filename])
+        scn_.load([band])
+        assert scn_[band].attrs["calibration"] == "brightness_temperature"
+        assert scn_[band].attrs["units"] == "K"
+
     def test_decode_time_variable(self):
         """Test decode time variable branch."""
         from satpy.readers.viirs_vgac_l1c_nc import VGACFileHandler

@@ -361,3 +361,30 @@ class TestL2BufrReader:
         z = bufr_obj.get_data(dataset_name="TestData", key=test_data["key"], coordinates=True)
 
         assert len(z.dims) == 1
+
+
+@pytest.mark.parametrize(
+    ("reader", "name"),
+    [
+        ("fci_l2_bufr", "direction"), ("fci_l2_bufr", "vza"), ("fci_l2_bufr", "sza"),
+        ("seviri_l2_bufr", "stza"), ("seviri_l2_bufr", "direction"),
+    ],
+)
+def test_angle_units(reader, name):
+    """Test that angles are labelled in degrees."""
+    from satpy._config import config_search_paths
+    from satpy.readers.core.loading import load_reader
+
+    ids = load_reader(config_search_paths(f"readers/{reader}.yaml")).all_ids
+    assert {info["units"] for data_id, info in ids.items() if data_id["name"] == name} == {"degrees"}
+
+
+@pytest.mark.parametrize("reader", ["fci_l2_bufr", "seviri_l2_bufr"])
+def test_wind_component_standard_name(reader):
+    """Test that the V component has the same standard name as in the FCI L2 netCDF reader."""
+    from satpy._config import config_search_paths
+    from satpy.readers.core.loading import load_reader
+
+    ids = load_reader(config_search_paths(f"readers/{reader}.yaml")).all_ids
+    names = {info["standard_name"] for data_id, info in ids.items() if data_id["name"] == "speed_v_component"}
+    assert names == {"wind_speed_vertical_component"}
